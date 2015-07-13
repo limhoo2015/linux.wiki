@@ -1,66 +1,50 @@
-# Power Designer 01. Sync Physical Data Model with Database
+# Why do you need ./ (dot-slash) before script name to run it in bash?
 
 \\
 
-### 1. Update Model from Database
+When running scripts in bash, I have to write ./ in the beginning:
 
-\\
-
-`<key>`0`</key>`. Create a **PCD** Model.
-
- | {{:design:updatemodel00.png | }} | 
- | --------------------------- | -- | 
-
-`<key>`1`</key>`. Update Model from Database.
-
-Click **Database** Menu and select  **Update Model from Database...**
-
- | {{:design:updatemodel01.png | }} | 
- | --------------------------- | -- | 
-
-`<key>`2`</key>`. Configure connection profile.
-
-Select **Connection profile**. and click **Configure**.
-
- | {{:design:updatemodel02.png | }} | 
- | --------------------------- | -- | 
-
-`<key>`3`</key>`. Create a new connection.
-
- | {{:design:updatemodel03.png | }} | 
- | --------------------------- | -- | 
-
-`<key>`4`</key>`. Set connection definition.
-
-Select Connection Type: **JDBC**, DBMS Type: **Oracle**.
-
-Save connection profile in Directory **E:\FIWP**
-
- | {{:design:updatemodel04.png | }} | 
- | --------------------------- | -- | 
-
-`<key>`5`</key>`. Specify connection profile.
-
-You can find connection profile in above directory **E:\FIWP**. 
-
- | {{:design:updatemodel05.png | }} | 
- | --------------------------- | -- | 
-
-`<key>`6`</key>`. Select updated database object.
-
- | {{:design:updatemodel06.png | }} | 
- | --------------------------- | -- | 
-
-\\
-
-### 2. Apply Model Changes to Database
-
-`<key>`1`</key>`. Apply Model Changes to Database.
-
-Click **Database** Menu and select  **Apply Model Changes to Database...**
-
- | {{:design:applymodel01.png | }} | 
- | -------------------------- | -- | 
+	:::bash
+	$ ./manage.py syncdb
 
 
-{{tag>design}}
+If I don't, I get an error message:
+
+	:::bash
+	$ manage.py syncdb
+	-bash: manage.py: command not found
+
+
+What is the reason for this? I thought . is an alias for current folder, and therefore these two calls should be equivalent.
+
+I also don't understand why I don't need ./ when running applications, such as:
+
+	:::bash
+	user:/home/user$ cd /usr/bin
+	user:/usr/bin$ git
+
+
+(which runs without ./)
+
+`<note>`
+`<wrap hi>`Because on Unix, usually, the current directory is not in $PATH.`</wrap>`
+
+When you type a command the shell looks up a list of directories, as specified by the PATH variable. The current directory is not in that list.
+
+The reason for not having the current directory on that list is security.
+
+Let's say you're root and go into another user's directory and type sl instead of ls. If the current directory is in PATH, the shell will try to execute the sl program in that directory (since there is no other sl program). That sl program might be malicious.
+`</note>`
+
+
+
+
+
+
+
+
+
+
+
+
+{{tag>linux}}
